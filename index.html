@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluent - Expressions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .code-font {
+            font-family: 'Source Code Pro', monospace;
+        }
+        
+        .bg-gradient-dark {
+            background: linear-gradient(180deg, rgba(17, 24, 39, 1) 0%, rgba(31, 41, 55, 1) 100%);
+        }
+        
+        .text-orange {
+            color: #FF9900;
+        }
+        
+        .text-blue {
+            color: #66CCFF;
+        }
+        
+        .text-green {
+            color: #A5FFB5;
+        }
+        
+        .text-purple {
+            color: #B3A5FF;
+        }
+
+        .expression-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .expression-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Header for Netflix-like feel -->
+    <header class="p-6">
+        <div class="flex items-center space-x-4">
+            <svg class="h-8 w-8 text-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <h1 class="text-3xl font-bold text-white">Fluent</h1>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto p-4 md:p-8 lg:p-12 min-h-[calc(100vh-80px)] flex flex-col justify-center">
+        <div class="bg-gray-800 rounded-xl p-8 shadow-2xl space-y-6 max-w-4xl mx-auto w-full">
+
+            <!-- Line 1: Situation Title -->
+            <h2 class="text-3xl lg:text-4xl font-bold text-white text-center mb-6">SITUATION 1: I’m done.</h2>
+
+            <div class="space-y-4">
+                <!-- Line 2: Portuguese Scenario -->
+                <div class="bg-gray-700 rounded-lg p-4">
+                    <p class="text-orange text-lg">
+                        Imagine que você está em um restaurante aqui no Brasil. O garçom chega na sua mesa e pergunta se você gostaria de mais alguma coisa ou se ele pode fechar a conta. Você já terminou de comer, a barriga está cheia e você quer ir embora. Você diria:
+                    </p>
+                </div>
+
+                <!-- Line 3: English Scenario -->
+                <div class="bg-gray-700 rounded-lg p-4">
+                    <p class="text-blue text-lg">
+                        Now, imagine you're in a restaurant in the United States. The server comes to your table and asks, "How's everything tasting? Can I get you anything else?" You've finished your meal, and you're ready to get the check. What's the most natural, common way to say you're finished?
+                    </p>
+                </div>
+            </div>
+
+            <!-- Line 4: User Input Field (Coding Style) -->
+            <div class="relative mt-8">
+                <label for="answer-input" class="block text-sm font-medium text-gray-400 mb-2">Your Answer</label>
+                <textarea id="answer-input" class="code-font w-full h-24 p-4 rounded-lg bg-black text-green focus:outline-none focus:ring-2 focus:ring-blue transition duration-200" placeholder="Type your answer here..."></textarea>
+                <p id="feedback" class="mt-2 text-sm text-gray-400 code-font"></p>
+            </div>
+
+            <!-- Buttons to control flow -->
+            <div class="flex justify-between items-center mt-6">
+                 <button id="show-answer-btn" class="px-6 py-2 rounded-lg font-bold bg-blue text-white hover:bg-blue-600 transition duration-200 shadow-md">Show Correct Expressions</button>
+            </div>
+
+            <!-- Line 5: Correct Expressions Section (Initially Hidden) -->
+            <div id="expressions-section" class="mt-8 hidden space-y-4">
+                <h3 class="text-2xl font-bold text-white mb-4">Real Expressions:</h3>
+
+                <!-- Expression Card 1 -->
+                <div class="expression-card bg-gray-900 rounded-lg p-6 shadow-md border-l-4 border-blue flex items-center justify-between">
+                    <div>
+                        <p class="text-lg font-bold text-white">
+                            <span class="text-blue">I'm done.</span>
+                            <span class="text-gray-400">/</span>
+                            <span class="text-orange">Terminei.</span>
+                        </p>
+                        <p class="text-sm text-gray-400 italic mt-1">Literal: Eu estou feito.</p>
+                        <p class="text-gray-300 mt-2">A simple and direct statement. Very common and casual.</p>
+                        <p class="text-gray-400 mt-2">
+                           **Para Brasileiros:** Essa é a forma mais comum e direta nos EUA. Em português, às vezes "terminei" pode soar um pouco abrupto, mas em inglês, "I'm done" é a maneira mais natural de dizer que você terminou a refeição ou qualquer outra tarefa. É muito comum e não é considerado rude.
+                        </p>
+                    </div>
+                    <button class="play-btn ml-4 p-2 rounded-full bg-gray-700 hover:bg-gray-600 focus:outline-none">
+                        <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Expression Card 2 -->
+                <div class="expression-card bg-gray-900 rounded-lg p-6 shadow-md border-l-4 border-blue flex items-center justify-between">
+                    <div>
+                        <p class="text-lg font-bold text-white">
+                            <span class="text-blue">I'm finished.</span>
+                            <span class="text-gray-400">/</span>
+                            <span class="text-orange">Terminei.</span>
+                        </p>
+                        <p class="text-sm text-gray-400 italic mt-1">Literal: Eu estou finalizado.</p>
+                        <p class="text-gray-300 mt-2">A slightly more formal way to say the same thing.</p>
+                        <p class="text-gray-400 mt-2">
+                           **Para Brasileiros:** Similar a "I'm done", mas com uma conotação um pouco mais formal. Você pode usar ambas, mas "I'm finished" é frequentemente visto em contextos escritos ou formais. Para um restaurante, as duas funcionam perfeitamente.
+                        </p>
+                    </div>
+                    <button class="play-btn ml-4 p-2 rounded-full bg-gray-700 hover:bg-gray-600 focus:outline-none">
+                        <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Expression Card 3 -->
+                <div class="expression-card bg-gray-900 rounded-lg p-6 shadow-md border-l-4 border-blue flex items-center justify-between">
+                    <div>
+                        <p class="text-lg font-bold text-white">
+                            <span class="text-blue">We're good, thanks.</span>
+                            <span class="text-gray-400">/</span>
+                            <span class="text-orange">Estamos bem, obrigado.</span>
+                        </p>
+                        <p class="text-sm text-gray-400 italic mt-1">Literal: Estamos bons, obrigado.</p>
+                        <p class="text-gray-300 mt-2">A polite and very common way to say you don't need anything else.</p>
+                        <p class="text-gray-400 mt-2">
+                           **Para Brasileiros:** Esta é uma expressão muito comum e educada nos EUA. Não é uma tradução literal de "estamos bem". O sentido é "não precisamos de mais nada, estamos satisfeitos". É uma forma indireta e gentil de dizer que você terminou e está pronto para a conta.
+                        </p>
+                    </div>
+                    <button class="play-btn ml-4 p-2 rounded-full bg-gray-700 hover:bg-gray-600 focus:outline-none">
+                        <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Expression Card 4 -->
+                <div class="expression-card bg-gray-900 rounded-lg p-6 shadow-md border-l-4 border-blue flex items-center justify-between">
+                    <div>
+                        <p class="text-lg font-bold text-white">
+                            <span class="text-blue">Could we get the check?</span>
+                            <span class="text-gray-400">/</span>
+                            <span class="text-orange">Poderíamos pegar a conta?</span>
+                        </p>
+                        <p class="text-sm text-gray-400 italic mt-1">Literal: Poderíamos pegar a conta?</p>
+                        <p class="text-gray-300 mt-2">This is the most direct way to get the ball rolling and signal you're ready to leave.</p>
+                        <p class="text-gray-400 mt-2">
+                           **Para Brasileiros:** Essa é a maneira mais comum e direta de pedir a conta. Evite usar o termo "bill", pois "check" é a palavra usada para a conta de restaurante nos EUA. Usar a forma "Could we..." é a maneira mais educada de fazer o pedido.
+                        </p>
+                    </div>
+                    <button class="play-btn ml-4 p-2 rounded-full bg-gray-700 hover:bg-gray-600 focus:outline-none">
+                        <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Expression Card 5 -->
+                <div class="expression-card bg-gray-900 rounded-lg p-6 shadow-md border-l-4 border-blue flex items-center justify-between">
+                    <div>
+                        <p class="text-lg font-bold text-white">
+                            <span class="text-blue">I'm all set.</span>
+                            <span class="text-gray-400">/</span>
+                            <span class="text-orange">Está tudo certo pra mim.</span>
+                        </p>
+                        <p class="text-sm text-gray-400 italic mt-1">Literal: Estou todo pronto.</p>
+                        <p class="text-gray-300 mt-2">A very common and friendly way to say you've had enough and don't need anything else.</p>
+                        <p class="text-gray-400 mt-2">
+                           **Para Brasileiros:** Essa é uma expressão informal e muito amigável, que significa que você está satisfeito e não precisa de mais nada. É como dizer "por mim está tudo bem" ou "estou de boa". É uma ótima opção para parecer um falante nativo.
+                        </p>
+                    </div>
+                    <button class="play-btn ml-4 p-2 rounded-full bg-gray-700 hover:bg-gray-600 focus:outline-none">
+                        <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Expression Card 6 -->
+                <div class="expression-card bg-gray-900 rounded-lg p-6 shadow-md border-l-4 border-blue flex items-center justify-between">
+                    <div>
+                        <p class="text-lg font-bold text-white">
+                            <span class="text-blue">We're all set.</span>
+                            <span class="text-gray-400">/</span>
+                            <span class="text-orange">Está tudo certo pra gente.</span>
+                        </p>
+                        <p class="text-sm text-gray-400 italic mt-1">Literal: Estamos todos prontos.</p>
+                        <p class="text-gray-300 mt-2">The plural form of "I'm all set," used when a group is finished.</p>
+                        <p class="text-gray-400 mt-2">
+                           **Para Brasileiros:** A mesma ideia de "I'm all set", mas usada para um grupo de pessoas. Significa que todos estão prontos para ir ou que não precisam de mais nada. É uma forma educada e colaborativa de falar por um grupo.
+                        </p>
+                    </div>
+                    <button class="play-btn ml-4 p-2 rounded-full bg-gray-700 hover:bg-gray-600 focus:outline-none">
+                        <svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Line 6: Tip/Association (Initially Hidden) -->
+            <div id="tip-section" class="mt-8 hidden">
+                <p class="text-purple text-lg italic">
+                    <span class="font-bold">Dica:</span> Pense em "done" como algo que está "feito" ou "acabado." A palavra "done" é muito versátil. Por exemplo, "Is the project done?" (O projeto está pronto?) ou "I'm done with this book" (Eu terminei este livro). No restaurante, é uma forma curta e direta de dizer "I have done eating."
+                </p>
+            </div>
+            
+            <div class="mt-8 flex justify-end">
+                <button id="next-situation-btn" class="px-6 py-2 rounded-lg font-bold bg-gray-600 text-white hover:bg-gray-500 transition duration-200 hidden">Next Situation →</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const answerInput = document.getElementById('answer-input');
+            const feedbackElement = document.getElementById('feedback');
+            const showAnswerBtn = document.getElementById('show-answer-btn');
+            const expressionsSection = document.getElementById('expressions-section');
+            const tipSection = document.getElementById('tip-section');
+            const nextBtn = document.getElementById('next-situation-btn');
+            const playButtons = document.querySelectorAll('.play-btn');
+
+            const API_KEY = "";
+            const API_URL_TTS = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${API_KEY}`;
+            const voiceName = "Kore"; // A firm, clear voice
+
+            function base64ToArrayBuffer(base64) {
+                const binaryString = atob(base64);
+                const len = binaryString.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = binaryString.charCodeAt(i);
+                }
+                return bytes.buffer;
+            }
+
+            function pcmToWav(pcmData, sampleRate) {
+                const dataLength = pcmData.length * 2;
+                const buffer = new ArrayBuffer(44 + dataLength);
+                const view = new DataView(buffer);
+
+                // RIFF identifier
+                writeString(view, 0, 'RIFF');
+                // file size
+                view.setUint32(4, 36 + dataLength, true);
+                // RIFF type
+                writeString(view, 8, 'WAVE');
+                // format chunk identifier
+                writeString(view, 12, 'fmt ');
+                // format chunk length
+                view.setUint32(16, 16, true);
+                // sample format (1 = PCM)
+                view.setUint16(20, 1, true);
+                // channel count
+                view.setUint16(22, 1, true);
+                // sample rate
+                view.setUint32(24, sampleRate, true);
+                // byte rate (sample rate * block align)
+                view.setUint32(28, sampleRate * 2, true);
+                // block align (channel count * bytes per sample)
+                view.setUint16(32, 2, true);
+                // bits per sample
+                view.setUint16(34, 16, true);
+                // data chunk identifier
+                writeString(view, 36, 'data');
+                // data chunk length
+                view.setUint32(40, dataLength, true);
+
+                // Write the PCM data
+                for (let i = 0; i < pcmData.length; i++) {
+                    view.setInt16(44 + i * 2, pcmData[i], true);
+                }
+
+                return new Blob([view], { type: 'audio/wav' });
+
+                function writeString(view, offset, string) {
+                    for (let i = 0; i < string.length; i++) {
+                        view.setUint8(offset + i, string.charCodeAt(i));
+                    }
+                }
+            }
+            
+            // FIX 3: Updated playAudio to accept the button element explicitly for reliable loading state
+            async function playAudio(text, buttonElement) {
+                // Simple loading state
+                const currentBtn = buttonElement;
+                currentBtn.disabled = true;
+                currentBtn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>`;
+
+                try {
+                    const payload = {
+                        contents: [{
+                            parts: [{ text: text }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: voiceName }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    };
+
+                    const response = await fetch(API_URL_TTS, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        console.error('API call failed:', response.status, response.statusText);
+                        throw new Error('TTS API call failed');
+                    }
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+
+                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                        const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                        const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 16000;
+                        const pcmData = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+                        const audio = new Audio(audioUrl);
+                        audio.play();
+                    } else {
+                        console.error("Invalid audio data received from API.");
+                    }
+                } catch (error) {
+                    console.error('Error playing audio:', error);
+                } finally {
+                    currentBtn.disabled = false;
+                    currentBtn.innerHTML = `<svg class="h-6 w-6 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                                        </svg>`;
+                }
+            }
+
+            // FIX 1: Defensive check for answerInput and FIX 2: Corrected logic from 'answer.value' to 'answerInput.value'
+            if (answerInput) {
+                // Listen for the 'Enter' key press in the textarea
+                answerInput.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault(); // Prevents a new line from being added
+                        const answer = answerInput.value.toLowerCase().trim(); // FIXED variable name here
+                        if (answer.includes('done') || answer.includes('finished')) {
+                            feedbackElement.innerHTML = "That's a great start! <span class='text-green-400'>&#10003;</span> You're on the right track.";
+                            feedbackElement.className = "mt-2 text-green-400 code-font";
+                        } else if (answer.includes('good') || answer.includes('check') || answer.includes('set')) {
+                            feedbackElement.innerHTML = "Excellent! <span class='text-green-400'>&#10003;</span> That's a very common and polite way to handle this situation.";
+                            feedbackElement.className = "mt-2 text-green-400 code-font";
+                        } else if (answer === '') {
+                            feedbackElement.textContent = "Please try to enter an expression first.";
+                            feedbackElement.className = "mt-2 text-gray-400 code-font";
+                        } else {
+                            feedbackElement.innerHTML = "That's a good try, but not the most common phrase here. <span class='text-orange-400'>&#10007;</span>";
+                            feedbackElement.className = "mt-2 text-orange-400 code-font";
+                        }
+                    }
+                });
+            }
+
+            // FIX 1: Defensive check for showAnswerBtn
+            if (showAnswerBtn) {
+                // Listen for the 'Show Answer' button click
+                showAnswerBtn.addEventListener('click', () => {
+                    expressionsSection.classList.remove('hidden');
+                    tipSection.classList.remove('hidden');
+                    showAnswerBtn.classList.add('hidden');
+                    nextBtn.classList.remove('hidden'); // Show the next button
+                });
+            }
+            
+            // Add click listeners to all play buttons
+            playButtons.forEach(button => {
+                const card = button.closest('.expression-card');
+                const textToSpeak = card.querySelector('.text-blue').textContent;
+                // FIX 3: Passed the button object to playAudio
+                button.addEventListener('click', () => playAudio(textToSpeak, button)); 
+            });
+        });
+    </script>
+</body>
+</html>
